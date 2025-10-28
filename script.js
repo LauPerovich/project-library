@@ -20,12 +20,17 @@ function displayLibrary() {
     card.dataset.id = book.id;
     document.body.appendChild(card);
 
+    const readStatus = document.createElement("button");
+    readStatus.textContent = "read?";
+    document.body.appendChild(readStatus);
+
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Borrar";
     document.body.appendChild(deleteBtn);
 
     deleteBtn.addEventListener("click", () => {
       deleteBookById(card);
+      readStatus.remove();
       deleteBtn.remove();
     });
   });
